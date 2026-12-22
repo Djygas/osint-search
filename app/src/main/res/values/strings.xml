@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OSINT Search</string>
+    <string name="hint_input">Введите текст, телефон, email, ФИО, номер авто…</string>
+    <string name="btn_search">Поиск</string>
+    <string name="btn_html">HTML</string>
+    <string name="btn_pdf">PDF</string>
+</resources>
