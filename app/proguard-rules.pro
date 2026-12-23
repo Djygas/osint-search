@@ -1,5 +1,6 @@
 # --- OSINT Search proguard ---
 -keepattributes Signature, *Annotation*, InnerClasses
+-dontwarn org.slf4j.impl.StaticLoggerBinder
 
 # Gson
 -keep class com.jb.osintsearch.model.** { *; }
