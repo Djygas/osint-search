@@ -1,6 +1,6 @@
 package com.jb.osintsearch.ui
 
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.jb.osintsearch.database.AppDatabase
 import com.jb.osintsearch.database.SearchHistory
@@ -22,12 +22,12 @@ data class UiState(
     val error: String? = null
 )
 
-/** ViewModel главного экрана. */
-class SearchViewModel(private val app: android.app.Application) : ViewModel() {
+/** ViewModel главного экрана. Наследуем AndroidViewModel, чтобы стандартная фабрика могла передать Application. */
+class SearchViewModel(private val app: android.app.Application) : AndroidViewModel(app) {
 
     private val detector = AutoDetector()
     private val engine = SearchEngine()
-    private val db = AppDatabase.get(app)
+    private val db by lazy { AppDatabase.get(app) }
 
     private val _state = MutableStateFlow(UiState())
     val state: StateFlow<UiState> = _state

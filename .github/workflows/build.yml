@@ -37,6 +37,10 @@ jobs:
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: OSINT Search v1.0.${{ github.run_number }}
+          body: |
+            Исправлен запуск приложения на Android: SearchViewModel теперь наследует AndroidViewModel, поэтому стандартная фабрика ViewModel корректно создаёт его с Application.
+            Экспорт HTML/PDF защищён от падения (ошибка показывается в Toast).
+            Версия приложения синхронизирована с номером релиза.
           files: OSINT-Search-${{ github.run_number }}.apk
           generate_release_notes: true
         env:

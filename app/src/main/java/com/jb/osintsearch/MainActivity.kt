@@ -78,12 +78,20 @@ class MainActivity : AppCompatActivity() {
     )
 
     private fun exportHtml() {
-        val file = HtmlExporter(this).export(currentReport())
-        HtmlExporter(this).share(file)
+        runCatching {
+            val file = HtmlExporter(this).export(currentReport())
+            HtmlExporter(this).share(file)
+        }.onFailure { e ->
+            Toast.makeText(this, "Ошибка экспорта HTML: ${e.localizedMessage ?: e.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun exportPdf() {
-        val file = PdfExporter(this).export(currentReport())
-        PdfExporter(this).share(file)
+        runCatching {
+            val file = PdfExporter(this).export(currentReport())
+            PdfExporter(this).share(file)
+        }.onFailure { e ->
+            Toast.makeText(this, "Ошибка экспорта PDF: ${e.localizedMessage ?: e.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+        }
     }
 }
